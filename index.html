@@ -3,207 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="//wi.arturk.pl/zen-style.js.php?styles[]=style-1&styles[]=style-2" defer></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Forum&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
-    <title>Frytkownica Beztłuszczowa - Przepisy</title>
-    <meta name="description" content="Najlepsze przepisy na dania przygotowane we frytkownicy beztłuszczowej. Zdrowe i smaczne posiłki dla całej rodziny.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+    <title>lab-c</title>
 </head>
 <body>
-    <div id="air-fryer-img"></div>
+    <div class="map-container-wrapper">
+        <div class="map-container">
+            <div id="map"></div>
+            <div>
+                <button id="get-location-button">Get my location</button>
+                <button id="export-map-button">Export Map</button>
+            </div>
+        </div>
+        <div class="map-container">
+            <canvas id="map-canvas"></canvas>
+            <button id="shuffle-puzzles">Shuffle Puzzles</button>
+        </div>
+        <div id="puzzle-container"></div>
+    </div>
 
-    <header>
-        <nav>
-            <h1>Frytkownica Beztłuszczowa</h1>
-            <ul>
-                <li><a href="#recipes">Przepisy</a></li>
-                <li><a href="#tips">Porady</a></li>
-                <li><a href="#about">O nas</a></li>
-                <li><a href="#contact">Kontakt</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <main>
-        <section id="hero">
-            <h2>Najlepsze Przepisy na Frytkownicę Beztłuszczową</h1>
-            <p>Odkryj zdrowe i smaczne dania, które przygotujesz szybko i bez tłuszczu!</p>
-        </section>
-        <section id="recipes">
-            <h2>Nasze Przepisy</h2>
-
-            <article class="recipe">
-                <header>
-                    <h3>Chrupiące Frytki z Batatów</h3>
-                    <p>Czas przygotowania: <time datetime="PT30M">30 minut</time></p>
-                    <p>Porcje: 4</p>
-                </header>
-                <section class="recipe-details">
-                    <div class="image-container">
-                        <img src="https://images.pexels.com/photos/33755328/pexels-photo-33755328.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt="Chrupiące Frytki z Batatów">
-                    </div>
-
-                    <section class="ingredients">
-                        <h4>Składniki:</h4>
-                        <ul>
-                            <li>3 duże bataty</li>
-                            <li>1 łyżka oliwy z oliwek</li>
-                            <li>1 łyżeczka papryki słodkiej</li>
-                            <li>Sól i pieprz do smaku</li>
-                        </ul>
-                    </section>
-
-                    <section class="instructions">
-                        <h4>Instrukcje:</h4>
-                        <ol>
-                            <li>Umyj i pokrój bataty w słupki</li>
-                            <li>Polej oliwą i przyprawami</li>
-                            <li>Gotuj we frytkownicy w 200°C przez 15-20 minut</li>
-                            <li>Podawaj na gorąco</li>
-                        </ol>
-                    </section>
-                </section>
-                <footer>
-                    <p>Wartości odżywcze: 180 kcal na porcję</p>
-                </footer>
-            </article>
-            <article class="recipe">
-                <header>
-                    <h3>Kurczak w Ziołach</h3>
-                    <p>Czas przygotowania: <time datetime="PT25M">25 minut</time></p>
-                    <p>Porcje: 2</p>
-                </header>
-
-                <section class="recipe-details">
-                    <div class="image-container">
-                        <img src="https://images.pexels.com/photos/19259179/pexels-photo-19259179.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt="Kurczak w Ziołach">
-                     </div>
-                     <section class="ingredients">
-                        <h4>Składniki:</h4>
-                        <ul>
-                            <li>2 piersi z kurczaka</li>
-                            <li>2 łyżeczki oregano</li>
-                            <li>1 łyżeczka tymianku</li>
-                            <li>2 ząbki czosnku</li>
-                            <li>Sól i pieprz</li>
-                        </ul>
-                    </section>
-
-                    <section class="instructions">
-                        <h4>Instrukcje:</h4>
-                        <ol>
-                            <li>Wymieszaj zioła z solą i pieprzem</li>
-                            <li>Natrzyj kurczaka mieszanką przypraw</li>
-                            <li>Gotuj we frytkownicy w 180°C przez 18-22 minuty</li>
-                            <li>Sprawdź temperaturę wewnętrzną (74°C)</li>
-                        </ol>
-                    </section>
-                </section>
-
-                <footer>
-                    <p>Wartości odżywcze: 165 kcal na porcję</p>
-                </footer>
-            </article>
-            <article class="recipe">
-                <header>
-                    <h3>Warzywa Grillowane</h3>
-                    <p>Czas przygotowania: <time datetime="PT20M">20 minut</time></p>
-                    <p>Porcje: 3</p>
-                </header>
-
-                <section class="recipe-details">
-                    <div class="image-container">
-                        <img src="https://images.pexels.com/photos/5637759/pexels-photo-5637759.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt="Warzywa Grillowane">
-                    </div>
-
-                    <section class="ingredients">
-                        <h4>Składniki:</h4>
-                        <ul>
-                            <li>1 cukinia</li>
-                            <li>1 papryka czerwona</li>
-                            <li>1 bakłażan</li>
-                            <li>200g pieczarek</li>
-                            <li>2 łyżki oliwy</li>
-                            <li>Rozmaryn, sól, pieprz</li>
-                        </ul>
-                    </section>
-
-                    <section class="instructions">
-                        <h4>Instrukcje:</h4>
-                        <ol>
-                            <li>Pokrój warzywa w równe kawałki</li>
-                            <li>Wymieszaj z oliwą i przyprawami</li>
-                            <li>Gotuj we frytkownicy w 190°C przez 12-15 minut</li>
-                            <li>Mieszaj co 5 minut</li>
-                        </ol>
-                    </section>
-                </section>
-
-                <footer>
-                    <p>Wartości odżywcze: 95 kcal na porcję</p>
-                </footer>
-            </article>
-        </section>        <section id="tips">
-            <h2>Porady i Wskazówki</h2>
-
-            <article>
-                <h3>Jak wybrać najlepszą frytkownicę?</h3>
-                <p>Przy wyborze frytkownicy beztłuszczowej zwróć uwagę na pojemność, moc oraz dodatkowe funkcje jak timer czy regulacja temperatury.</p>
-            </article>
-
-            <article>
-                <h3>Sekrety chrupiących potraw</h3>
-                <p>Kluczem do chrupiących potraw jest odpowiednia temperatura i niewielka ilość oleju. Nie przepełniaj kosza!</p>
-            </article>
-
-            <article>
-                <h3>Czyszczenie i konserwacja</h3>
-                <p>Regularne czyszczenie wydłuży żywotność urządzenia. Używaj ciepłej wody z mydłem i unikaj ściernych środków.</p>
-            </article>
-        </section>
-
-        <aside id="newsletter">
-            <h2>Zapisz się do newslettera</h2>
-            <p>Otrzymuj najnowsze przepisy prosto na swoją skrzynkę!</p>
-            <form>
-                <label for="email">Adres email:</label>
-                <input type="email" id="email" name="email" required>
-                <button type="submit">Zapisz się</button>
-            </form>
-        </aside>
-    </main>    <footer>
-        <section id="about">
-            <h2>O nas</h2>
-            <p>Jesteśmy pasjonatami zdrowego gotowania. Nasze przepisy zostały przetestowane i sprawdzone przez doświadczonych kucharzy.</p>
-        </section>
-
-        <section id="contact">
-            <h2>Kontakt</h2>
-            <address>
-                <p>Email: <a href="mailto:kontakt@frytkownica.pl">kontakt@frytkownica.pl</a></p>
-                <p>Telefon: <a href="tel:+48123456789">+48 123 456 789</a></p>
-            </address>
-        </section>
-
-        <section class="social-media">
-            <h3>Śledź nas</h3>
-            <ul>
-                <li><a href="#" rel="external">Facebook</a></li>
-                <li><a href="#" rel="external">Instagram</a></li>
-                <li><a href="#" rel="external">YouTube</a></li>
-            </ul>
-        </section>
-
-        <p>Atrybucje</p>
-        <ul>
-            <li><a href="https://www.pexels.com/photo/delicious-sweet-potato-fries-on-artistic-table-33755328/">Sweet potato frires photo by Anthony Rahayel</a></li>
-            <li><a href="https://www.pexels.com/photo/whole-roasted-chicken-with-sauce-served-on-the-table-19259179/">Whole roasted chicken photo by Nadin Sh</a></li>
-            <li><a href="https://www.pexels.com/photo/vegetables-on-a-griller-5637759/">Vegetables on a griller photo by Askar Abayev</a></li>
-        </ul>
-        <small>&copy; 2025 Bartosz Poszelężny</small>
-
-    </footer>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+     <script src="https://cdn.jsdelivr.net/npm/leaflet-image@0.4.0/leaflet-image.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
