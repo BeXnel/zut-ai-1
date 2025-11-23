@@ -1,0 +1,131 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 40%, #4facfe 100%);
+  color: #f9fafb;
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 1.8rem;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+#weather-container {
+  min-width: 280px;
+  max-width: 480px;
+  width: 100%;
+  background: rgba(15, 23, 42, 0.92);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.weather-wrapper {
+  margin-top: 1.5rem;
+}
+
+.weather-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.weather-data h2 {
+  font-size: 1rem;
+  color: #e5e7eb;
+  margin-bottom: 0.2rem;
+}
+
+.weather-data h3 {
+  font-size: 1.6rem;
+  color: #fbbf24;
+  margin-bottom: 0.25rem;
+}
+
+.weather-data p {
+  font-size: 0.9rem;
+  color: #cbd5f5;
+  line-height: 1.4;
+}
+
+.forecast-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+  justify-content: space-evenly;
+}
+
+.forecast-item:last-child {
+  border-bottom: none;
+}
+
+.forecast-item img.weather-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.forecast-item h3 {
+  font-size: 0.9rem;
+  color: #e5e7eb;
+  margin-bottom: 0.15rem;
+}
+
+.forecast-item p {
+  font-size: 0.9rem;
+  color: #cbd5f5;
+}
+
+.loader {
+  display: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid rgba(248, 250, 252, 0.3);
+  border-top-color: #fbbf24;
+  animation: spin 0.7s linear infinite;
+  margin-top: 1rem;
+}
+
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 1.5rem 0.75rem;
+  }
+
+  #weather-container {
+    padding: 1rem 1.25rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}
