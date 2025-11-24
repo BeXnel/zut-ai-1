@@ -247,6 +247,13 @@ aside {
   font-weight: 700;
 }
 
+#switch-css-btn-box {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 200;
+}
+
 footer {
   background: transparent;
   padding: 1rem;

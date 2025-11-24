@@ -317,6 +317,13 @@ footer small {
   opacity: 0.8;
 }
 
+#switch-css-btn-box {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 200;
+}
+
 @media (max-width: 768px) {
   nav {
     flex-direction: column;
