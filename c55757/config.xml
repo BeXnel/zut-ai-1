@@ -3,7 +3,7 @@
     <name>Bartosz 55757</name>
     <description>Weather App</description>
     <author email="pb55757@zut.edu.pl" href="https://www.wi.zut.edu.pl">
-        Aleksandra Karczmarczyk
+        Bartosz Poszelężny
     </author>
     <content src="weather.html" />
     <allow-intent href="http://*/*" />
